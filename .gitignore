@@ -1,0 +1,92 @@
+# ============================================================
+# ShopSphere .gitignore
+# ============================================================
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments — NEVER commit these
+venv/
+env/
+ENV/
+.venv/
+venv*/
+
+# Environment Variables — NEVER commit real secrets
+.env
+# Allow the template file
+!.env.example
+
+# Django specific
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+collected_static/
+
+# FastAPI / SQLAlchemy
+*.db
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+
+# Docker volumes and local overrides
+.docker/
+docker-compose.override.yml
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# Alembic — keep versions folder tracked, ignore __pycache__ inside it
+# (versions/ is intentionally NOT ignored — migrations belong in git)
+
+# OS specific
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

@@ -1,0 +1,102 @@
+# ============================================================
+# ShopSphere Docker Compose
+# Phase 1 Skeleton — services will be filled in Phase 10
+# ============================================================
+# NOTE: We use the HOST's locally installed PostgreSQL, not a
+# PostgreSQL container. All services connect to host.docker.internal:5432
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  # ── API Gateway ──────────────────────────────────────────
+  api_gateway:
+    build:
+      context: ./services/api_gateway
+      dockerfile: Dockerfile
+    container_name: shopsphere_api_gateway
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./services/api_gateway/.env
+    depends_on:
+      - user_service
+      - product_service
+      - order_service
+      - payment_service
+    networks:
+      - shopsphere_network
+    restart: unless-stopped
+
+  # ── User Service (Django) ─────────────────────────────────
+  user_service:
+    build:
+      context: ./services/user_service
+      dockerfile: Dockerfile
+    container_name: shopsphere_user_service
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./services/user_service/.env
+    networks:
+      - shopsphere_network
+    restart: unless-stopped
+
+  # ── Product Service (Django) ──────────────────────────────
+  product_service:
+    build:
+      context: ./services/product_service
+      dockerfile: Dockerfile
+    container_name: shopsphere_product_service
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./services/product_service/.env
+    networks:
+      - shopsphere_network
+    restart: unless-stopped
+
+  # ── Order Service (FastAPI) ───────────────────────────────
+  order_service:
+    build:
+      context: ./services/order_service
+      dockerfile: Dockerfile
+    container_name: shopsphere_order_service
+    ports:
+      - "8003:8003"
+    env_file:
+      - ./services/order_service/.env
+    networks:
+      - shopsphere_network
+    restart: unless-stopped
+
+  # ── Payment Service (FastAPI) ─────────────────────────────
+  payment_service:
+    build:
+      context: ./services/payment_service
+      dockerfile: Dockerfile
+    container_name: shopsphere_payment_service
+    ports:
+      - "8004:8004"
+    env_file:
+      - ./services/payment_service/.env
+    networks:
+      - shopsphere_network
+    restart: unless-stopped
+
+# ── Shared Network ────────────────────────────────────────
+networks:
+  shopsphere_network:
+    driver: bridge
+    name: shopsphere_network
+
+# ── Notes ─────────────────────────────────────────────────
+# PostgreSQL runs on your LOCAL machine (not in Docker).
+# Inside Docker containers, connect to PostgreSQL using:
+#   host: host.docker.internal
+#   port: 5432
+#
+# On Linux hosts, add to each service:
+#   extra_hosts:
+#     - "host.docker.internal:host-gateway"
